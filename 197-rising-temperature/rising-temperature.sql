@@ -1,9 +1,4 @@
 # Write your MySQL query statement below
-with prevWeather as (
-    select id,recordDate,temperature,
-    lag(temperature) over (order by recordDate) as prevtemp,
-    lag(recordDate) over (order by recordDate) as prevdate
-    from Weather
-)
-select id from prevweather
-where temperature>prevtemp and DateDiff(recordDate,prevdate)=1;
+select w1.id from Weather w1
+join Weather w2 on DateDiff(w1.recordDate,w2.recordDate)=1
+where w1.temperature>w2.temperature;
