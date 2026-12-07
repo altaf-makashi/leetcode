@@ -1,7 +1,7 @@
 class Solution {
 public:
     vector<int> twoSum(vector<int>& nums, int target) {
-        map<int,int>mpp;
+        unordered_map<int,int>mpp;
         vector<int>ans;
         mpp[nums[0]]=0;
         int n=nums.size();
