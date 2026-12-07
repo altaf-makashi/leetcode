@@ -1,19 +1,24 @@
 class Solution {
 public:
-    int search(vector<int>& nums, int target) {
-        int left=0,n=nums.size()-1;
-        int right=n;
-        while(left<=right){
-            int mid=left+(right-left)/2;
-            if(nums[mid]==target)return mid;
-            if(nums[left]<=nums[mid]){
-                if(nums[left]<=target && nums[mid]>target)right=mid-1;
-                else left=mid+1;
+    int search(vector<int>& nums, int t) {
+        int l=0,r=nums.size()-1;
+        while(l<=r){
+            int m=l+(r-l)/2;
+            if(nums[m]==t)return m;
+            if(nums[l]<=nums[m]){
+                if(t>=nums[l] && t<nums[m]){
+                    r=m-1;
+                }else{
+                    l=m+1;
+                }
             }else{
-                if(nums[mid]<target && nums[right]>=target)left=mid+1;
-                else right=mid-1;
+                if(nums[m]<t && t<=nums[r]){
+                    l=m+1;
+                }else{
+                    r=m-1;
+                }
             }
-        }
+        }   
         return -1;
     }
 };
