@@ -10,27 +10,26 @@
  */
 class Solution {
 public:
-    int count_Nodes(ListNode* head){
-        int count=1;
-        ListNode* temp=head;
-        while(temp!=NULL && temp->next!=NULL){
-            count+=2;
-            temp=temp->next->next;
-        }
-        if(temp==NULL)count--;
-        return count;
-    }
     ListNode* removeNthFromEnd(ListNode* head, int n) {
-        if(head==NULL || (head->next==NULL && n==1))
-            return NULL;
-        int count=count_Nodes(head);
-        int del=count-n;
-        if(del==0)return head->next;
-        ListNode* temp=head;
-        while(--del){
-            temp=temp->next;
+        if(head->next==NULL && n==1)return nullptr;
+        ListNode* slow=head;
+        ListNode* fast=head;
+        int count=0;
+        while(fast && fast->next){
+            slow=slow->next;
+            fast=fast->next->next;
+            count+=2;
         }
-        temp->next=temp->next->next;
+        if(fast!=NULL)count++;
+        if(n==count)return head->next;
+        count-=n;
+        slow=head;
+        while(count>1){
+            slow=slow->next;
+            count--;
+        }
+
+        slow->next=slow->next->next;
         return head;
     }
 };
