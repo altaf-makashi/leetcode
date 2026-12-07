@@ -1,13 +1,19 @@
 class Solution {
 public:
     vector<vector<int>> merge(vector<vector<int>>& intervals) {
-        vector<vector<int>>ans;
-        // sort the array
+        vector<vector<int>> ans;
         sort(intervals.begin(),intervals.end());
         for(auto it:intervals){
-            if(ans.size()==0)ans.push_back(it);
-            else if(ans.back()[1]>=it[0] && ans.back()[1]<it[1])ans.back()[1]=it[1];
-            else if(ans.back()[1]<it[0]) ans.push_back(it);
+            if(ans.empty()){
+                ans.push_back(it);
+                continue;
+            }
+            auto prev=ans.back();
+            if(prev[1]>=it[0]){
+                ans.back()[1]=max(it[1],prev[1]);
+            }else{
+                ans.push_back(it);
+            }
         }
         return ans;
     }
